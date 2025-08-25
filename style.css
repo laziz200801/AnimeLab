@@ -1,0 +1,122 @@
+/* ========== Base ========== */
+:root{
+  --neon-pink: #ff0066;
+  --neon-purple: #6600ff;
+  --accent: #ffcc00;
+  --glass: rgba(0,0,0,0.65);
+  --text: #ffffff;
+  --muted: #dcdcdc;
+  --radius: 16px;
+  --shadow: 0 0 25px var(--neon-pink), 0 0 45px var(--neon-purple);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--text);
+}
+
+body{
+  /* O'zingizning rasm yo'lini qo'ying: images/anime-bg.jpg */
+  background: url("https://avatars.mds.yandex.net/i?id=4e4e57bb012bc51ac5bc78f71e8d2d44d23ff045-16331225-images-thumbs&n=13") center/cover no-repeat fixed;
+  display: grid;
+  place-items: center;
+}
+
+/* ========== Layout ========== */
+.wrap{
+  width: min(92vw, 380px);
+}
+
+/* ========== Card ========== */
+.card{
+  background: var(--glass);
+  backdrop-filter: blur(6px);
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.12);
+  animation: fadeIn 800ms ease;
+}
+
+.card h2{
+  margin: 0 0 16px;
+  color: var(--accent);
+  text-align: center;
+  text-shadow: 0 0 12px var(--neon-pink), 0 0 22px var(--neon-purple);
+}
+
+/* ========== Forms ========== */
+form{ margin: 0; }
+
+input{
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0 16px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  outline: none;
+  font-size: 16px;
+  transition: border-color .2s, box-shadow .2s, transform .1s;
+}
+
+input::placeholder{ color: #cfcfcf; }
+
+input:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--neon-pink), 0 0 20px var(--neon-purple);
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.btn{
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+  transition: transform .12s ease, box-shadow .2s ease, opacity .2s ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+}
+
+.btn:hover{
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 16px var(--neon-pink), 0 0 26px var(--neon-purple);
+}
+
+.btn:active{ transform: translateY(0); }
+
+.link-btan{
+  margin-top: 10px;
+  width: 100%;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 8px 0;
+}
+
+/* Utility */
+.hidden{ display: none; }
+
+/* ========== Animations ========== */
+@keyframes fadeIn{
+  from{ opacity: 0; transform: scale(.92); }
+  to{ opacity: 1; transform: scale(1); }
+}
+
+/* Small Screen Tweaks */
+@media (max-width: 360px){
+  .card{ padding: 22px 18px; }
+  input, .btn{ font-size: 15px; }
+}
